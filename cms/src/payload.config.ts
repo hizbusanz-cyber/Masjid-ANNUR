@@ -23,8 +23,13 @@ import { SiteSettings } from './globals/SiteSettings'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const databaseUrl = process.env.DATABASE_URL
-const payloadSecret = process.env.PAYLOAD_SECRET
+const isProductionBuild = process.env.NEXT_PHASE === 'phase-production-build'
+const databaseUrl =
+  process.env.DATABASE_URL ||
+  (isProductionBuild ? 'postgresql://build:build@127.0.0.1:5432/build' : undefined)
+const payloadSecret =
+  process.env.PAYLOAD_SECRET ||
+  (isProductionBuild ? 'build-only-secret-at-least-32-characters' : undefined)
 
 if (!databaseUrl) {
   throw new Error('DATABASE_URL is required.')
