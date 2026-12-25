@@ -1,0 +1,11 @@
+.env
+.env.local
+.env.*.local
+.next/
+out/
+dist/
+media/
+node_modules/
+*.log
+*.tsbuildinfo
+AGENTS.md
