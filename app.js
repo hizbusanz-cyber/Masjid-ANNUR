@@ -103,6 +103,41 @@ function renderContacts(contacts) {
   }
 }
 
+const sermonLabels = {
+  kliwon: "Jum'at Kliwon",
+  wage: "Jum'at Wage",
+  legi: "Jum'at Legi",
+  pahing: "Jum'at Pahing",
+  pon: "Jum'at Pon"
+};
+
+function renderSermons(sermons) {
+  const list = byId('sermon-list');
+  const state = byId('sermon-state');
+  list.replaceChildren();
+
+  if (!Array.isArray(sermons) || sermons.length === 0) {
+    state.textContent = 'Jadwal khutbah belum tersedia.';
+    state.hidden = false;
+    list.hidden = true;
+    return;
+  }
+
+  for (const sermon of sermons) {
+    const item = document.createElement('li');
+    const pasaran = document.createElement('strong');
+    const speaker = document.createElement('span');
+
+    pasaran.textContent = sermonLabels[sermon.pasaran] ?? sermon.pasaran;
+    speaker.textContent = sermon.speaker;
+    item.append(pasaran, speaker);
+    list.append(item);
+  }
+
+  list.hidden = false;
+  state.hidden = true;
+}
+
 function setupGalleryFilters() {
   const buttons = document.querySelectorAll('[data-gallery-filter]');
   const gallery = byId('gallery-grid');
@@ -133,6 +168,7 @@ async function loadSiteContent() {
     byId('location-map').src = maps.embed;
     byId('site-address').textContent = content.address;
     renderContacts(content.contacts);
+    renderSermons(content.sermons);
 
     renderFacilities(content.facilities);
     renderPhotos(content.photos);

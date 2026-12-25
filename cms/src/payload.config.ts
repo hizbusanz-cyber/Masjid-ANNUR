@@ -13,6 +13,7 @@ import { Management } from './collections/Management'
 import { Media } from './collections/Media'
 import { News } from './collections/News'
 import { PrayerTimes } from './collections/PrayerTimes'
+import { Sermons } from './collections/Sermons'
 import { Users } from './collections/Users'
 import { siteContentEndpoint } from './endpoints/site-content'
 import { DonationInfo } from './globals/DonationInfo'
@@ -46,7 +47,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Albums, News, Facilities, PrayerTimes, Contacts, Management],
+  collections: [Users, Media, Albums, News, Facilities, PrayerTimes, Sermons, Contacts, Management],
   globals: [SiteSettings, MosqueProfile, DonationInfo],
   editor: lexicalEditor(),
   secret: payloadSecret,

@@ -46,6 +46,7 @@ Payload REST endpoints are available under `/api`.
 
 - `GET /api/site-content` returns the frontend content aggregate.
 - `GET /api/facilities`
+- `GET /api/sermons`
 - `GET /api/prayer-times`
 - `GET /api/contacts`
 - `GET /api/news`

@@ -73,6 +73,7 @@ export interface Config {
     news: News;
     facilities: Facility;
     'prayer-times': PrayerTime;
+    sermons: Sermon;
     contacts: Contact;
     management: Management;
     'payload-kv': PayloadKv;
@@ -88,6 +89,7 @@ export interface Config {
     news: NewsSelect<false> | NewsSelect<true>;
     facilities: FacilitiesSelect<false> | FacilitiesSelect<true>;
     'prayer-times': PrayerTimesSelect<false> | PrayerTimesSelect<true>;
+    sermons: SermonsSelect<false> | SermonsSelect<true>;
     contacts: ContactsSelect<false> | ContactsSelect<true>;
     management: ManagementSelect<false> | ManagementSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -265,6 +267,19 @@ export interface PrayerTime {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sermons".
+ */
+export interface Sermon {
+  id: number;
+  pasaran: 'kliwon' | 'wage' | 'legi' | 'pahing' | 'pon';
+  speaker: string;
+  order: number;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contacts".
  */
 export interface Contact {
@@ -339,6 +354,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'prayer-times';
         value: number | PrayerTime;
+      } | null)
+    | ({
+        relationTo: 'sermons';
+        value: number | Sermon;
       } | null)
     | ({
         relationTo: 'contacts';
@@ -490,6 +509,18 @@ export interface PrayerTimesSelect<T extends boolean = true> {
   ashar?: T;
   maghrib?: T;
   isya?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sermons_select".
+ */
+export interface SermonsSelect<T extends boolean = true> {
+  pasaran?: T;
+  speaker?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

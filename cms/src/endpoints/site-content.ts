@@ -11,7 +11,7 @@ export const siteContentEndpoint: Endpoint = {
   method: 'get',
   handler: async (request) => {
     const payload = request.payload
-    const [settings, profile, donation, contacts, facilities, media] = await Promise.all([
+    const [settings, profile, donation, contacts, facilities, sermons, media] = await Promise.all([
       payload.findGlobal({ slug: 'site-settings', overrideAccess: true }),
       payload.findGlobal({ slug: 'mosque-profile', overrideAccess: true }),
       payload.findGlobal({ slug: 'donation-info', overrideAccess: true }),
@@ -24,6 +24,13 @@ export const siteContentEndpoint: Endpoint = {
       }),
       payload.find({
         collection: 'facilities',
+        where: { _status: { equals: 'published' } },
+        sort: 'order',
+        limit: 100,
+        overrideAccess: true,
+      }),
+      payload.find({
+        collection: 'sermons',
         where: { _status: { equals: 'published' } },
         sort: 'order',
         limit: 100,
@@ -63,6 +70,11 @@ export const siteContentEndpoint: Endpoint = {
         label: facility.label,
         icon: facility.icon,
         description: facility.description,
+      })),
+      sermons: sermons.docs.map((sermon) => ({
+        pasaran: sermon.pasaran,
+        speaker: sermon.speaker,
+        order: sermon.order,
       })),
       photos: media.docs.map((photo) => ({
         src: photo.url,

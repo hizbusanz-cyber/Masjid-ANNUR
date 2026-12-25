@@ -8,6 +8,13 @@
     { "name": "Imam Muazin", "phone": "082336623313" },
     { "name": "Alwi Musyafa'", "phone": "082143904719" }
   ],
+  "sermons": [
+    { "pasaran": "kliwon", "speaker": "Ustadz Untung Widodo", "order": 1 },
+    { "pasaran": "wage", "speaker": "Ustadz Nursalim", "order": 2 },
+    { "pasaran": "legi", "speaker": "Ustadz Andi Widiyanto", "order": 3 },
+    { "pasaran": "pahing", "speaker": "Ustadz Imam Muadzin", "order": 4 },
+    { "pasaran": "pon", "speaker": "KH Rofiq Fauzi", "order": 5 }
+  ],
   "facilities": [
     { "id": "parking", "label": "Parkir motor dan mobil", "icon": "parking" },
     { "id": "washrooms", "label": "Kamar mandi putra dan putri", "icon": "water" },
