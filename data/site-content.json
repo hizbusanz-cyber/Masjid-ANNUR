@@ -1,0 +1,68 @@
+{
+  "name": "Masjid AN NUR",
+  "area": "Punung, Pacitan",
+  "address": "Dusun Kendal, Desa Wareng, Kecamatan Punung, Kabupaten Pacitan, Jawa Timur 63553",
+  "mapQuery": "Masjid AN NUR, VXJW+X6X, Kendal, Wareng, Kecamatan Punung, Kabupaten Pacitan, Jawa Timur 63553",
+  "coordinates": { "lat": -8.1175112, "lng": 110.9956094 },
+  "contactName": "Imam Muazin",
+  "contactPhone": "",
+  "facilities": [
+    { "id": "parking", "label": "Parkir motor dan mobil", "icon": "parking" },
+    { "id": "washrooms", "label": "Kamar mandi putra dan putri", "icon": "water" },
+    { "id": "wifi", "label": "Wi-Fi gratis", "icon": "wifi" },
+    { "id": "drinking-water", "label": "Air minum", "icon": "water" },
+    { "id": "charging", "label": "Tempat cas HP", "icon": "charging" },
+    { "id": "rest-room", "label": "Kamar istirahat", "icon": "rest" }
+  ],
+  "photos": [
+    {
+      "src": "assets/depan.jpeg",
+      "alt": "Masjid AN NUR dilihat dari halaman depan",
+      "caption": "Halaman depan",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "src": "assets/optimized/luar.jpg",
+      "alt": "Tampak luar ruang utama Masjid AN NUR",
+      "caption": "Ruang utama",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "assets/serambi.jpeg",
+      "alt": "Serambi Masjid AN NUR dengan bedug di ujung lorong",
+      "caption": "Serambi",
+      "width": 720,
+      "height": 1280
+    },
+    {
+      "src": "assets/optimized/parkir-motor.jpg",
+      "alt": "Area parkir di sekitar Masjid AN NUR",
+      "caption": "Area parkir",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "src": "assets/kamar-mandi.jpeg",
+      "alt": "Area wudu dan pintu kamar mandi masjid",
+      "caption": "Area wudu",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "src": "assets/optimized/kamar-mandi-0.jpg",
+      "alt": "Keran wudu dan kamar mandi putra",
+      "caption": "Kamar mandi putra",
+      "width": 900,
+      "height": 1600
+    },
+    {
+      "src": "assets/parkir.jpeg",
+      "alt": "Selasar Masjid AN NUR",
+      "caption": "Selasar",
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

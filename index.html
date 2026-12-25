@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10593b">
+    <meta name="description" content="Informasi Masjid AN NUR Punung Pacitan: jadwal salat, fasilitas, alamat, dan petunjuk arah di Dusun Kendal, Desa Wareng.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Masjid AN NUR Punung Pacitan">
+    <meta property="og:description" content="Cek jadwal salat, fasilitas, dan petunjuk arah ke Masjid AN NUR di Punung, Pacitan.">
+    <meta property="og:image" content="assets/depan.jpeg">
+    <title>Masjid AN NUR Punung Pacitan | Jadwal Salat dan Lokasi</title>
+    <link rel="icon" href="assets/logo.jpeg" type="image/jpeg">
+    <link rel="preload" as="image" href="assets/depan.jpeg" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+    <header class="site-header" id="beranda">
+      <div class="header-inner">
+        <a class="brand" href="#beranda" aria-label="Masjid AN NUR, ke bagian atas halaman">
+          <img src="assets/logo.jpeg" alt="Logo Masjid AN NUR" width="745" height="304">
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+          <span class="menu-label">Menu</span>
+          <span class="menu-mark" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+          <a href="#jadwal">Jadwal salat</a>
+          <a href="#fasilitas">Fasilitas</a>
+          <a href="#lokasi">Lokasi</a>
+          <a href="#donasi">Donasi</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Masjid AN NUR <span>di Pacitan</span></h1>
+          <p class="hero-place">Dusun Kendal · Desa Wareng · Punung</p>
+          <p class="hero-lede">Tempat singgah untuk salat dan beristirahat di perjalanan.</p>
+          <p class="hero-detail">Lihat jadwal salat dan fasilitas, lalu buka rute menuju masjid.</p>
+          <div class="hero-actions">
+          <a class="button button-sun" id="hero-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.1175112%2C110.9956094" target="_blank" rel="noopener noreferrer">
+              Buka rute di Google Maps
+            </a>
+            <a class="button-link" href="#jadwal">Lihat jadwal salat</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/depan.jpeg" alt="Masjid AN NUR dilihat dari halaman depan" width="720" height="1280" fetchpriority="high">
+          <figcaption>Masjid AN NUR, Punung</figcaption>
+        </figure>
+      </section>
+
+      <section class="prayer-section section-wrap" id="jadwal" aria-labelledby="prayer-title">
+        <div class="section-heading prayer-heading">
+          <h2 id="prayer-title">Jadwal salat</h2>
+          <p id="prayer-date" class="prayer-date">Jadwal hari ini</p>
+        </div>
+        <div class="prayer-panel">
+          <div class="prayer-panel-head">
+            <h3>Waktu hari ini</h3>
+            <p>Wilayah Kabupaten Pacitan · WIB</p>
+          </div>
+          <p class="data-state" id="prayer-state" role="status" aria-live="polite">Memuat jadwal salat…</p>
+          <dl class="prayer-times" id="prayer-times" hidden>
+            <div><dt>Subuh</dt><dd><time id="time-subuh"></time></dd></div>
+            <div><dt>Dzuhur</dt><dd><time id="time-dzuhur"></time></dd></div>
+            <div><dt>Ashar</dt><dd><time id="time-ashar"></time></dd></div>
+            <div><dt>Maghrib</dt><dd><time id="time-maghrib"></time></dd></div>
+            <div><dt>Isya</dt><dd><time id="time-isya"></time></dd></div>
+          </dl>
+          <p class="friday-note" id="friday-note" hidden>Hari Jumat</p>
+          <p class="prayer-source">Data jadwal: MyQuran API, bersumber dari data Bimas Islam Kementerian Agama RI.</p>
+        </div>
+      </section>
+
+      <section class="facilities-section" id="fasilitas" aria-labelledby="facilities-title">
+        <div class="section-wrap facilities-layout">
+          <div class="facilities-copy">
+            <div class="section-heading">
+              <h2 id="facilities-title">Fasilitas masjid</h2>
+              <p>Informasi fasilitas yang tersedia di Masjid AN NUR.</p>
+            </div>
+            <p class="data-state" id="facilities-state" role="status" aria-live="polite">Memuat fasilitas…</p>
+            <ul class="facility-list" id="facility-list" hidden></ul>
+          </div>
+          <figure class="facility-photo">
+            <img src="assets/optimized/parkir-motor.jpg" alt="Area parkir di sekitar Masjid AN NUR" width="1600" height="900" loading="lazy" decoding="async">
+            <figcaption>Area parkir masjid</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="location-section section-wrap" id="lokasi" aria-labelledby="location-title">
+        <div class="section-heading location-heading">
+          <h2 id="location-title">Temukan lokasi masjid</h2>
+        </div>
+        <div class="location-layout">
+          <div class="map-column">
+            <div class="map-frame" id="map-frame-wrap">
+              <iframe
+                id="location-map"
+                title="Peta lokasi Masjid AN NUR di Punung, Pacitan"
+                src="https://maps.google.com/maps?q=-8.1175112%2C110.9956094&amp;z=16&amp;output=embed"
+                width="600"
+                height="450"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p class="map-note">Jika peta tidak muncul, gunakan tombol petunjuk arah.</p>
+          </div>
+          <div class="address-block">
+            <h3>Alamat</h3>
+            <address id="site-address">Dusun Kendal, Desa Wareng,<br>Kecamatan Punung,<br>Kabupaten Pacitan, Jawa Timur 63553</address>
+          <a class="button button-pine" id="location-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.1175112%2C110.9956094" target="_blank" rel="noopener noreferrer">
+              Petunjuk arah
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="donation-section" id="donasi" aria-labelledby="donation-title">
+        <div class="section-wrap donation-layout">
+          <div>
+            <h2 id="donation-title">Ingin berdonasi?</h2>
+          </div>
+          <div class="donation-copy">
+            <p>Hubungi <strong id="contact-name">Imam Muazin</strong>, takmir Masjid AN NUR, untuk informasi donasi.</p>
+            <p class="contact-status" id="contact-status">Nomor telepon belum tersedia. Tanyakan langsung kepada takmir di masjid.</p>
+            <a class="button-link" href="#lokasi">Lihat alamat masjid</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery-section section-wrap" id="galeri" aria-labelledby="gallery-title">
+        <div class="section-heading gallery-heading">
+          <h2 id="gallery-title">Sekilas Masjid AN NUR</h2>
+        </div>
+        <p class="data-state" id="gallery-state" role="status" aria-live="polite">Memuat foto…</p>
+        <div class="gallery-grid" id="gallery-grid" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-wrap footer-inner">
+        <a class="footer-brand" href="#beranda">Masjid AN NUR</a>
+        <address>Dusun Kendal, Desa Wareng, Kecamatan Punung,<br>Kabupaten Pacitan, Jawa Timur 63553</address>
+        <a href="#beranda">Kembali ke atas</a>
+      </div>
+      <div class="section-wrap footer-note">
+        <p>Informasi jadwal salat memakai data pihak ketiga MyQuran API. Jadwal wilayah Kabupaten Pacitan.</p>
+      </div>
+    </footer>
+
+    <noscript>
+      <p class="noscript-note">Aktifkan JavaScript untuk melihat jadwal salat, fasilitas, dan galeri foto.</p>
+    </noscript>
+  </body>
+</html>
