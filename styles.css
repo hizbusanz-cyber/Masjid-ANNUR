@@ -30,7 +30,7 @@ html {
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   background: var(--cream);
   color: var(--ink);
@@ -186,10 +186,10 @@ button:focus-visible {
 }
 
 .hero h1 {
-  max-width: 11ch;
+  max-width: none;
   margin: 0;
   color: var(--paper);
-  font-size: clamp(2.75rem, 6vw, 5.15rem);
+  font-size: clamp(2.75rem, 4.35vw, 4rem);
   font-weight: 780;
   letter-spacing: -0.035em;
   line-height: 0.98;
@@ -198,6 +198,7 @@ button:focus-visible {
 .hero h1 span {
   display: block;
   color: var(--yellow);
+  white-space: nowrap;
 }
 
 .hero-lede {
@@ -1037,8 +1038,10 @@ button:focus-visible {
   }
 
   .hero h1 {
-    max-width: 10ch;
-    font-size: clamp(2.65rem, 13vw, 4rem);
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(2.35rem, 11.5vw, 3.5rem);
   }
 
   .hero-lede {
