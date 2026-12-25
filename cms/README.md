@@ -13,6 +13,9 @@ Before the CMS can use a persistent database and cloud media, provide:
 - Frontend domains allowed by CORS (`CORS_ORIGINS`)
 - Initial admin email and temporary password
 
+Use [payload.env.example](./payload.env.example) as the checklist for Vercel Environment Variables.
+Do not commit a filled `payload.env` file.
+
 The CMS is a separate Vercel project. The static frontend remains in the repository root.
 
 ## Local setup
