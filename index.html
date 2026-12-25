@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10593b">
+    <meta name="theme-color" content="#0d5c3d">
     <meta name="description" content="Informasi Masjid AN NUR Punung Pacitan: jadwal salat, fasilitas, alamat, dan petunjuk arah di Dusun Kendal, Desa Wareng.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Masjid AN NUR Punung Pacitan">
@@ -28,9 +28,11 @@
           <span class="menu-mark" aria-hidden="true"></span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-          <a href="#jadwal">Jadwal salat</a>
+          <a href="#beranda">Beranda</a>
+          <a href="#profil">Profil</a>
+          <a href="#jadwal">Jadwal Sholat</a>
           <a href="#fasilitas">Fasilitas</a>
-          <a href="#lokasi">Lokasi</a>
+          <a href="#galeri">Galeri</a>
           <a href="#donasi">Donasi</a>
         </nav>
       </div>
@@ -39,12 +41,11 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Masjid AN NUR <span>di Pacitan</span></h1>
-          <p class="hero-place">Dusun Kendal · Desa Wareng · Punung</p>
+          <h1 id="hero-title">Selamat Datang di <span>Masjid AN NUR</span></h1>
           <p class="hero-lede">Tempat singgah untuk salat dan beristirahat di perjalanan.</p>
           <p class="hero-detail">Lihat jadwal salat dan fasilitas, lalu buka rute menuju masjid.</p>
           <div class="hero-actions">
-          <a class="button button-sun" id="hero-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.1175112%2C110.9956094" target="_blank" rel="noopener noreferrer">
+            <a class="button button-sun" id="hero-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.1175112%2C110.9956094" target="_blank" rel="noopener noreferrer">
               Buka rute di Google Maps
             </a>
             <a class="button-link" href="#jadwal">Lihat jadwal salat</a>
@@ -56,49 +57,91 @@
         </figure>
       </section>
 
-      <section class="prayer-section section-wrap" id="jadwal" aria-labelledby="prayer-title">
-        <div class="section-heading prayer-heading">
-          <h2 id="prayer-title">Jadwal salat</h2>
-          <p id="prayer-date" class="prayer-date">Jadwal hari ini</p>
+      <nav class="quick-links" aria-label="Akses cepat">
+        <a href="#jadwal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+          <span><strong>Jadwal Sholat</strong><small>Waktu hari ini</small></span>
+        </a>
+        <a href="#fasilitas">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg>
+          <span><strong>Fasilitas</strong><small>Lihat layanan masjid</small></span>
+        </a>
+        <a href="#lokasi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span><strong>Lokasi</strong><small>Alamat dan petunjuk arah</small></span>
+        </a>
+        <a href="#donasi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-10a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 5.8-7 10-7 10Z"/></svg>
+          <span><strong>Donasi</strong><small>Hubungi takmir</small></span>
+        </a>
+      </nav>
+
+      <section class="profile-section section-wrap" id="profil" aria-labelledby="profile-title">
+        <div class="profile-layout">
+          <figure class="profile-photo">
+            <img src="assets/optimized/luar.jpg" alt="Tampak luar ruang utama Masjid AN NUR" width="1600" height="900" loading="lazy" decoding="async">
+          </figure>
+          <div class="profile-copy">
+            <h2 id="profile-title">Profil Masjid AN NUR</h2>
+            <p>Masjid AN NUR berada di Desa Wareng, Kecamatan Punung, Kabupaten Pacitan. Masjid ini menjadi tempat salat dan istirahat bagi warga sekitar serta musafir yang melintasi wilayah Punung.</p>
+            <p>Gunakan halaman ini untuk melihat jadwal salat hari ini, mengecek fasilitas, dan membuka petunjuk arah ke masjid.</p>
+            <a class="text-link" href="#lokasi">Lihat alamat dan lokasi</a>
+          </div>
         </div>
-        <div class="prayer-panel">
-          <div class="prayer-panel-head">
-            <h3>Waktu hari ini</h3>
+      </section>
+
+      <section class="prayer-section" id="jadwal" aria-labelledby="prayer-title">
+        <div class="prayer-banner">
+          <div class="section-wrap prayer-banner-inner">
+            <div>
+              <h2 id="prayer-title">Jadwal Sholat</h2>
+            </div>
+            <p id="prayer-date" class="prayer-date">Jadwal hari ini</p>
+          </div>
+        </div>
+        <div class="section-wrap prayer-layout">
+          <div class="prayer-next">
+            <p class="prayer-next-label">Waktu berikutnya</p>
+            <strong id="next-prayer-name">Memuat jadwal…</strong>
+            <time id="next-prayer-time">--:--</time>
             <p>Wilayah Kabupaten Pacitan · WIB</p>
           </div>
-          <p class="data-state" id="prayer-state" role="status" aria-live="polite">Memuat jadwal salat…</p>
-          <dl class="prayer-times" id="prayer-times" hidden>
-            <div><dt>Subuh</dt><dd><time id="time-subuh"></time></dd></div>
-            <div><dt>Dzuhur</dt><dd><time id="time-dzuhur"></time></dd></div>
-            <div><dt>Ashar</dt><dd><time id="time-ashar"></time></dd></div>
-            <div><dt>Maghrib</dt><dd><time id="time-maghrib"></time></dd></div>
-            <div><dt>Isya</dt><dd><time id="time-isya"></time></dd></div>
-          </dl>
-          <p class="friday-note" id="friday-note" hidden>Hari Jumat</p>
-          <p class="prayer-source">Data jadwal: MyQuran API, bersumber dari data Bimas Islam Kementerian Agama RI.</p>
+          <div class="prayer-panel">
+            <p class="data-state" id="prayer-state" role="status" aria-live="polite">Memuat jadwal salat…</p>
+            <dl class="prayer-times" id="prayer-times" hidden>
+              <div><dt>Subuh</dt><dd><time id="time-subuh"></time></dd></div>
+              <div><dt>Dzuhur</dt><dd><time id="time-dzuhur"></time></dd></div>
+              <div><dt>Ashar</dt><dd><time id="time-ashar"></time></dd></div>
+              <div><dt>Maghrib</dt><dd><time id="time-maghrib"></time></dd></div>
+              <div><dt>Isya</dt><dd><time id="time-isya"></time></dd></div>
+            </dl>
+            <p class="friday-note" id="friday-note" hidden>Hari Jumat</p>
+            <p class="prayer-source">Data jadwal: MyQuran API, bersumber dari data Bimas Islam Kementerian Agama RI.</p>
+          </div>
         </div>
       </section>
 
       <section class="facilities-section" id="fasilitas" aria-labelledby="facilities-title">
-        <div class="section-wrap facilities-layout">
-          <div class="facilities-copy">
-            <div class="section-heading">
-              <h2 id="facilities-title">Fasilitas masjid</h2>
-              <p>Informasi fasilitas yang tersedia di Masjid AN NUR.</p>
-            </div>
-            <p class="data-state" id="facilities-state" role="status" aria-live="polite">Memuat fasilitas…</p>
-            <ul class="facility-list" id="facility-list" hidden></ul>
+        <div class="facility-banner">
+          <img src="assets/optimized/parkir-motor.jpg" alt="Area parkir di sekitar Masjid AN NUR" width="1600" height="900" loading="lazy" decoding="async">
+          <div class="facility-banner-copy">
+            <h2 id="facilities-title">Fasilitas Masjid</h2>
+            <p>Informasi layanan yang tersedia di Masjid AN NUR.</p>
           </div>
-          <figure class="facility-photo">
-            <img src="assets/optimized/parkir-motor.jpg" alt="Area parkir di sekitar Masjid AN NUR" width="1600" height="900" loading="lazy" decoding="async">
-            <figcaption>Area parkir masjid</figcaption>
-          </figure>
+        </div>
+        <div class="section-wrap facilities-layout">
+          <p class="data-state" id="facilities-state" role="status" aria-live="polite">Memuat fasilitas…</p>
+          <ul class="facility-list" id="facility-list" hidden></ul>
+          <div class="facility-note">
+            <p>Butuh informasi lebih lanjut?</p>
+            <a class="text-link" href="#donasi">Hubungi takmir masjid</a>
+          </div>
         </div>
       </section>
 
       <section class="location-section section-wrap" id="lokasi" aria-labelledby="location-title">
-        <div class="section-heading location-heading">
-          <h2 id="location-title">Temukan lokasi masjid</h2>
+        <div class="location-heading">
+          <h2 id="location-title">Temukan Masjid AN NUR</h2>
         </div>
         <div class="location-layout">
           <div class="map-column">
@@ -119,7 +162,7 @@
           <div class="address-block">
             <h3>Alamat</h3>
             <address id="site-address">Dusun Kendal, Desa Wareng,<br>Kecamatan Punung,<br>Kabupaten Pacitan, Jawa Timur 63553</address>
-          <a class="button button-pine" id="location-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.1175112%2C110.9956094" target="_blank" rel="noopener noreferrer">
+            <a class="button button-pine" id="location-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.1175112%2C110.9956094" target="_blank" rel="noopener noreferrer">
               Petunjuk arah
             </a>
           </div>
@@ -134,14 +177,21 @@
           <div class="donation-copy">
             <p>Hubungi <strong id="contact-name">Imam Muazin</strong>, takmir Masjid AN NUR, untuk informasi donasi.</p>
             <p class="contact-status" id="contact-status">Nomor telepon belum tersedia. Tanyakan langsung kepada takmir di masjid.</p>
-            <a class="button-link" href="#lokasi">Lihat alamat masjid</a>
+            <a class="text-link text-link-dark" href="#lokasi">Lihat alamat masjid</a>
           </div>
         </div>
       </section>
 
       <section class="gallery-section section-wrap" id="galeri" aria-labelledby="gallery-title">
-        <div class="section-heading gallery-heading">
-          <h2 id="gallery-title">Sekilas Masjid AN NUR</h2>
+        <div class="gallery-heading">
+          <div>
+            <h2 id="gallery-title">Galeri Kegiatan</h2>
+          </div>
+          <div class="gallery-filters" aria-label="Filter galeri">
+            <button type="button" data-gallery-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" data-gallery-filter="masjid" aria-pressed="false">Masjid</button>
+            <button type="button" data-gallery-filter="fasilitas" aria-pressed="false">Fasilitas</button>
+          </div>
         </div>
         <p class="data-state" id="gallery-state" role="status" aria-live="polite">Memuat foto…</p>
         <div class="gallery-grid" id="gallery-grid" hidden></div>

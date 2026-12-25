@@ -65,6 +65,7 @@ function renderPhotos(photos) {
   for (const photo of photos) {
     const figure = document.createElement('figure');
     figure.className = 'gallery-item';
+    figure.dataset.category = photo.category ?? 'masjid';
 
     const image = document.createElement('img');
     image.src = photo.src;
@@ -82,6 +83,25 @@ function renderPhotos(photos) {
 
   gallery.hidden = false;
   state.hidden = true;
+  setupGalleryFilters();
+}
+
+function setupGalleryFilters() {
+  const buttons = document.querySelectorAll('[data-gallery-filter]');
+  const gallery = byId('gallery-grid');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.galleryFilter;
+      for (const control of buttons) {
+        control.setAttribute('aria-pressed', String(control === button));
+      }
+
+      for (const item of gallery.querySelectorAll('.gallery-item')) {
+        item.hidden = filter !== 'all' && item.dataset.category !== filter;
+      }
+    });
+  }
 }
 
 async function loadSiteContent() {
@@ -124,6 +144,56 @@ function jakartaDateKey(date) {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
+function jakartaClock(date) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Jakarta',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return {
+    hour: Number(values.hour),
+    minute: Number(values.minute),
+    second: Number(values.second)
+  };
+}
+
+function timeInMinutes(value) {
+  const [hour, minute] = value.split(':').map(Number);
+  return (hour * 60) + minute;
+}
+
+function renderNextPrayer(row) {
+  const labels = [
+    ['subuh', 'Subuh'],
+    ['dzuhur', 'Dzuhur'],
+    ['ashar', 'Ashar'],
+    ['maghrib', 'Maghrib'],
+    ['isya', 'Isya']
+  ];
+  const clock = jakartaClock(new Date());
+  const currentMinutes = (clock.hour * 60) + clock.minute + (clock.second / 60);
+  const next = labels.find(([key]) => timeInMinutes(row[key]) >= currentMinutes);
+
+  if (!next) {
+    byId('next-prayer-name').textContent = 'Jadwal selesai hari ini';
+    byId('next-prayer-time').textContent = '--:--';
+    return;
+  }
+
+  const [key, label] = next;
+  byId('next-prayer-name').textContent = label;
+  byId('next-prayer-time').textContent = row[key];
+  byId('next-prayer-time').dateTime = row[key];
+}
+
+function renderUnavailableNextPrayer() {
+  byId('next-prayer-name').textContent = 'Belum tersedia';
+  byId('next-prayer-time').textContent = '--:--';
+}
+
 function renderSchedule(row, dateKey) {
   const labels = ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'];
   for (const name of labels) {
@@ -148,6 +218,7 @@ function renderSchedule(row, dateKey) {
   byId('friday-note').hidden = weekday !== 'Fri';
   byId('prayer-times').hidden = false;
   byId('prayer-state').hidden = true;
+  renderNextPrayer(row);
 }
 
 async function loadPrayerSchedule() {
@@ -162,12 +233,14 @@ async function loadPrayerSchedule() {
 
     if (!row) {
       byId('prayer-state').textContent = 'Jadwal untuk tanggal ini belum tersedia. Tanyakan jadwal kepada takmir.';
+      renderUnavailableNextPrayer();
       return;
     }
 
     renderSchedule(row, dateKey);
   } catch {
     byId('prayer-state').textContent = 'Jadwal belum dapat dimuat. Muat ulang halaman untuk mencoba lagi.';
+    renderUnavailableNextPrayer();
   }
 }
 

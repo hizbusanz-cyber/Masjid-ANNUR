@@ -8,8 +8,9 @@ Untuk foto baru:
 
 1. Simpan berkas di folder `assets/`.
 2. Tambahkan objek foto pada daftar `photos` di `data/site-content.json`.
-3. Isi `src`, `alt`, `caption`, `width`, dan `height` sesuai foto yang dipakai.
-4. Gunakan salinan foto yang sudah diperkecil untuk gambar besar. Jangan hapus foto asli.
+3. Isi `src`, `alt`, `caption`, `category`, `width`, dan `height` sesuai foto yang dipakai.
+4. Gunakan `category` bernilai `masjid` untuk foto bangunan atau suasana masjid, atau `fasilitas` untuk foto parkir, wudu, dan kamar mandi.
+5. Gunakan salinan foto yang sudah diperkecil untuk gambar besar. Jangan hapus foto asli.
 
 Biarkan `contactPhone` kosong sampai takmir memberi nomor yang benar. Situs tidak menampilkan nomor contoh.
 

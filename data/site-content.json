@@ -19,6 +19,7 @@
       "src": "assets/depan.jpeg",
       "alt": "Masjid AN NUR dilihat dari halaman depan",
       "caption": "Halaman depan",
+      "category": "masjid",
       "width": 720,
       "height": 1280
     },
@@ -26,6 +27,7 @@
       "src": "assets/optimized/luar.jpg",
       "alt": "Tampak luar ruang utama Masjid AN NUR",
       "caption": "Ruang utama",
+      "category": "masjid",
       "width": 1600,
       "height": 900
     },
@@ -33,6 +35,7 @@
       "src": "assets/serambi.jpeg",
       "alt": "Serambi Masjid AN NUR dengan bedug di ujung lorong",
       "caption": "Serambi",
+      "category": "masjid",
       "width": 720,
       "height": 1280
     },
@@ -40,6 +43,7 @@
       "src": "assets/optimized/parkir-motor.jpg",
       "alt": "Area parkir di sekitar Masjid AN NUR",
       "caption": "Area parkir",
+      "category": "fasilitas",
       "width": 1600,
       "height": 900
     },
@@ -47,6 +51,7 @@
       "src": "assets/kamar-mandi.jpeg",
       "alt": "Area wudu dan pintu kamar mandi masjid",
       "caption": "Area wudu",
+      "category": "fasilitas",
       "width": 1280,
       "height": 720
     },
@@ -54,6 +59,7 @@
       "src": "assets/optimized/kamar-mandi-0.jpg",
       "alt": "Keran wudu dan kamar mandi putra",
       "caption": "Kamar mandi putra",
+      "category": "fasilitas",
       "width": 900,
       "height": 1600
     },
@@ -61,6 +67,7 @@
       "src": "assets/parkir.jpeg",
       "alt": "Selasar Masjid AN NUR",
       "caption": "Selasar",
+      "category": "masjid",
       "width": 1280,
       "height": 720
     }
