@@ -86,6 +86,23 @@ function renderPhotos(photos) {
   setupGalleryFilters();
 }
 
+function renderContacts(contacts) {
+  const list = byId('contact-list');
+  list.replaceChildren();
+
+  for (const contact of contacts) {
+    const item = document.createElement('li');
+    const name = document.createElement('strong');
+    const phone = document.createElement('a');
+
+    name.textContent = contact.name;
+    phone.href = `tel:${contact.phone}`;
+    phone.textContent = contact.phone;
+    item.append(name, phone);
+    list.append(item);
+  }
+}
+
 function setupGalleryFilters() {
   const buttons = document.querySelectorAll('[data-gallery-filter]');
   const gallery = byId('gallery-grid');
@@ -115,15 +132,7 @@ async function loadSiteContent() {
     byId('location-directions').href = maps.directions;
     byId('location-map').src = maps.embed;
     byId('site-address').textContent = content.address;
-    byId('contact-name').textContent = content.contactName;
-
-    if (content.contactPhone) {
-      const phoneLink = document.createElement('a');
-      phoneLink.href = `tel:${content.contactPhone}`;
-      phoneLink.textContent = content.contactPhone;
-      phoneLink.className = 'phone-link';
-      byId('contact-status').replaceChildren(phoneLink);
-    }
+    renderContacts(content.contacts);
 
     renderFacilities(content.facilities);
     renderPhotos(content.photos);

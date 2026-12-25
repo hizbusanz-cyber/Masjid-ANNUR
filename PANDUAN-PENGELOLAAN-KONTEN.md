@@ -12,7 +12,7 @@ Untuk foto baru:
 4. Gunakan `category` bernilai `masjid` untuk foto bangunan atau suasana masjid, atau `fasilitas` untuk foto parkir, wudu, dan kamar mandi.
 5. Gunakan salinan foto yang sudah diperkecil untuk gambar besar. Jangan hapus foto asli.
 
-Biarkan `contactPhone` kosong sampai takmir memberi nomor yang benar. Situs tidak menampilkan nomor contoh.
+Kontak donasi disimpan dalam daftar `contacts` pada `data/site-content.json`. Setiap kontak memuat `name` dan `phone`. Tambahkan atau hapus objek kontak sesuai informasi yang sudah dikonfirmasi. Situs tidak menampilkan nomor contoh.
 
 ## Memperbarui jadwal salat
 

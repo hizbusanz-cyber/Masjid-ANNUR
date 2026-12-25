@@ -4,8 +4,10 @@
   "address": "Dusun Kendal, Desa Wareng, Kecamatan Punung, Kabupaten Pacitan, Jawa Timur 63553",
   "mapQuery": "Masjid AN NUR, VXJW+X6X, Kendal, Wareng, Kecamatan Punung, Kabupaten Pacitan, Jawa Timur 63553",
   "coordinates": { "lat": -8.1175112, "lng": 110.9956094 },
-  "contactName": "Imam Muazin",
-  "contactPhone": "",
+  "contacts": [
+    { "name": "Imam Muazin", "phone": "082336623313" },
+    { "name": "Alwi Musyafa'", "phone": "082143904719" }
+  ],
   "facilities": [
     { "id": "parking", "label": "Parkir motor dan mobil", "icon": "parking" },
     { "id": "washrooms", "label": "Kamar mandi putra dan putri", "icon": "water" },
